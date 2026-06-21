@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <title>New Task</title>
+</head>
+
+<body>
+    <h2 id="title">Lista de Tarefas</h2>
+    <br>
+    <form action="/addTask" method="post" class="form_area">
+        <input type="text" name="task" class="task_input" placeholder="Digite sua tarefa" autofocus required>
+        <button type="submit">Adicionar Tarefa</button>
+    </form>
+    <br>
+    <div class="task_list_div">
+        <ul class="task_list">
+            <% tasks.forEach(function(task, index){ %>
+                <li id="task-<%= index %>" draggable="true" class="task_item">
+                    <div class="li_area">
+                        <input type="checkbox" name="checkbox" id="taskStatusCheck-<%= index %>" class="task_checkbox">
+                        <span class="task_text"><%= task %></span>
+                        <br>
+                        <span class="taskStatus">Pendente</span>
+                        <span class="delete-btn">Excluir</span>
+                    </div>
+                </li>
+            <% }); %>
+        </ul>
+    </div>
+    <script>var exports = {};</script>
+    <script src="../static/js/script.js"></script>
+</body>
+
+</html>

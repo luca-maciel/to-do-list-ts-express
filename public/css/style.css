@@ -1,0 +1,142 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 20px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.task_list_div{
+    width: 100%;
+    max-width: 420px; /* globally limit the task list width */
+    max-height: 60vh; /* when exceeded, show scroll */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+}
+
+ul{
+    list-style: none;   
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+li{
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    cursor: grab;
+    text-decoration: none;
+}
+
+.task_text{
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: normal;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.task_item.placeholder{
+    border: 2px dashed #007bff;
+    background: transparent;
+    opacity: 0.9;
+}
+
+li.checked{
+    text-decoration: line-through;
+}
+
+li.dragging{
+    opacity: 0.5;
+}
+
+li.drag-over{
+    border-color: #007bff;
+    background-color: rgba(0, 123, 255, 0.08);
+}
+
+.li_area{
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    line-break: normal;
+    gap: 2px;
+}
+
+span{
+    display: flex;
+    align-items: center;
+}
+
+.delete-btn{
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.taskStatus.feito{
+    background-color: green;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+.taskStatus{
+    background-color: darkgoldenrod;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.delete-btn, .taskStatus{
+    position: relative;
+    left: 55%;
+}
+
+@media (max-width: 768px) {
+    body{
+        width: 100%;
+    }
+    .task_list_div{
+        text-align: center;
+        width: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    /* enlarge touch targets */
+    li, .task_item{
+        padding: 16px;
+        font-size: 18px;
+    }
+    .delete-btn{
+        padding: 10px 16px;
+        font-size: 16px;
+    }
+    .delete-btn, .taskStatus{
+    position: relative;
+    left: 0;
+}
+
+}
